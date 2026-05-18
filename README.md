@@ -1,71 +1,181 @@
-# React + TypeScript + Vite
+# Quiz App - Atividade Educacional
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Informações da Disciplina
 
-Currently, two official plugins are available:
+| Campo | Informação |
+|-------|-----------|
+| **Disciplina** | Programação para Internet I |
+| **Professor** | Jefferson Soares |
+| **Instituição** | Instituto Federal do Piauí (IFPI) - Campus Piripiri |
+| **Finalidade** | Uso Educacional |
+| **Período** | Atividade Prática |
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Descrição do Projeto
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Este é um projeto educacional que implementa uma **aplicação de Quiz interativa** utilizando **React** com **TypeScript**. A atividade foi desenvolvida com o objetivo de aplicar e consolidar conceitos fundamentais de desenvolvimento web, incluindo:
 
-## Expanding the ESLint configuration
+- **Roteamento dinâmico** com React Router
+- **Gerenciamento de estado** em componentes React
+- **Estilização responsiva** com Tailwind CSS
+- **Persistência de dados** com LocalStorage
+- **Interface amigável e intuitiva** para a experiência do usuário
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  # Quiz (React + TypeScript + Vite)
+## Objetivos da Atividade
 
-  Projeto de exemplo: um Quiz em React + TypeScript + Vite com persistência local (LocalStorage) e uma página Admin para criar perguntas dinamicamente.
+A aplicação atende aos seguintes objetivos de aprendizado:
 
-  **Principais arquivos e pastas**
-  - `src/view/Home.tsx` — tela inicial
-  - `src/view/Quiz.tsx` — tela do quiz (consome o serviço `getQuiz()`)
-  - `src/view/Result.tsx` — resultado final
-  - `src/view/Admin.tsx` — página para criar/editar perguntas (salva em LocalStorage)
-  - `src/models/quiz.ts` — tipos / interfaces
-  - `src/mocks/quizData.ts` — mock usado quando não há dados salvos
-  - `src/services/quizService.ts` — leitura/gravação em LocalStorage (`@quiz_questions`)
+1. **Fidelidade ao Design (UI/UX):** Desenvolvimento de uma interface visualmente coerente, utilizando um sistema de cores personalizado (`quiz-purple`, `quiz-yellow` e `quiz-dark`) aplicado consistentemente em todos os componentes.
 
-  ## Rodar o projeto
+2. **Gerenciamento de Rotas e Estado Dinâmico:** Implementação de múltiplas páginas com navegação fluida entre elas, incluindo a tela de resultados que exibe feedback personalizado baseado no desempenho do usuário.
 
-  Instale dependências e execute em modo dev:
+3. **Persistência com LocalStorage:** Leitura e manipulação de dados dinâmicos armazenados no navegador, permitindo que questões sejam gerenciadas através de uma interface administrativa.
 
-  ```bash
-  npm install
-  npm run dev
-  ```
+---
 
-  Build de produção:
+## Tecnologias Utilizadas
 
-  ```bash
-  npm run build
-  ```
+| Tecnologia | Descrição |
+|-----------|-----------|
+| **React** | Biblioteca JavaScript para construção de interfaces |
+| **TypeScript** | Superset JavaScript com tipagem estática |
+| **Vite** | Ferramenta moderna de build e desenvolvimento |
+| **Tailwind CSS v4** | Framework CSS utilitário para estilização |
+| **React Router Dom** | Biblioteca para gerenciamento de rotas |
 
-  ## Uso da página Admin
+---
 
-  - Acesse `/admin` no navegador (rota registrada em `src/App.tsx`).
-  - Preencha Título e Descrição do quiz.
-  - Adicione perguntas: escreva o enunciado, as opções e marque a opção correta.
-  - Clique em **Salvar Quiz** para gravar no LocalStorage.
+## Como Executar o Projeto
 
-  Os dados são armazenados em LocalStorage sob a chave `@quiz_questions`. Ao abrir a tela do quiz (`/Quiz`), o aplicativo tentará carregar esse quiz; se não houver nada salvo, será usado o mock em `src/mocks/quizData.ts`.
+### Pré-requisitos
 
-  ### Testando manualmente via console
-  No console do navegador você pode inserir um quiz manualmente:
+- Node.js (versão 16.x ou superior)
+- npm ou yarn
 
-  ```js
-  const quiz = { id: 'test', title: 'Meu Quiz', description: 'Teste', questions: [ /* ... */ ] };
-  localStorage.setItem('@quiz_questions', JSON.stringify(quiz));
-  ```
+### Passos para Instalação
 
-  ## Observações e dicas
-  - TailwindCSS: verifique que `src/styles/index.css` está importado apenas em `src/main.tsx` para evitar cargas duplicadas.
-  - UUID: o projeto usa `uuid` para gerar ids das perguntas/opções.
-  - Para limpar os dados salvos, remova a chave `@quiz_questions` no DevTools ou use a função `clearStoredQuiz()` (em `src/services/quizService.ts`).
+1. Clone o repositório ou baixe os arquivos:
+   ```bash
+   git clone <url-do-repositorio>
+   cd quiz-react
+   ```
 
-  Se quiser, eu atualizo o README com exemplos prontos de payload para `@quiz_questions`, ou adiciono instruções para editar um quiz existente na página Admin.
-  },
+2. Instale as dependências:
+   ```bash
+   npm install
+   ```
+
+3. Inicie o servidor de desenvolvimento:
+   ```bash
+   npm run dev
+   ```
+
+4. Abra o navegador e acesse:
+   ```
+   http://localhost:5173
+   ```
+
+### Fluxo de Uso
+
+> **Nota:** Na primeira execução, o aplicativo não conterá questões, pois elas são armazenadas no `localStorage` do navegador.
+
+**Para adicionar questões:**
+
+1. Acesse a tela de administração em `/admin`
+2. Preencha o formulário com a pergunta, alternativas e resposta correta
+3. Clique em "Adicionar Questão"
+4. As questões serão armazenadas no `localStorage`
+5. Acesse a página inicial e clique em "Iniciar Quiz" para responder as questões
+
+---
+
+## Estrutura do Projeto
+
+```
+quiz-react/
+├── src/
+│   ├── pages/
+│   │   ├── Home.tsx          # Página inicial
+│   │   ├── Quiz.tsx          # Página do quiz
+│   │   ├── AdminQuestions.tsx # Página de administração
+│   │   └── Result.tsx        # Página de resultados
+│   ├── App.tsx               # Componente raiz
+│   ├── main.tsx              # Ponto de entrada
+│   └── index.css / App.css   # Estilos
+├── public/                   # Arquivos estáticos
+├── package.json             # Dependências e scripts
+├── tsconfig.json            # Configuração TypeScript
+└── vite.config.ts           # Configuração Vite
+```
+
+---
+
+## Funcionalidades Principais
+
+- **Home:** Página inicial com opção para iniciar um novo quiz
+- **Quiz:** Interface interativa para responder questões com múltiplas escolhas
+- **Administração:** Tela para cadastrar e gerenciar questões do quiz
+- **Resultados:** Exibição de desempenho com feedback personalizado baseado na porcentagem de acertos
+
+---
+
+## Scripts Disponíveis
+
+```bash
+# Iniciar servidor de desenvolvimento
+npm run dev
+
+# Fazer build para produção
+npm run build
+
+# Visualizar build de produção localmente
+npm run preview
+
+# Executar linter (ESLint)
+npm run lint
+```
+
+---
+
+## Observações Importantes
+
+- As questões são persistidas no `localStorage` do navegador
+- Limpando o histórico/cache do navegador, os dados armazenados serão removidos
+- Este é um projeto educacional desenvolvido como atividade prática
+- Recomenda-se utilizar navegadores atualizados para melhor compatibilidade
+
+---
+
+## Conceitos Aplicados
+
+### React & TypeScript
+- Componentes funcionais com Hooks (`useState`, `useEffect`)
+- Tipagem de componentes e props
+- Roteamento com `react-router-dom`
+
+### Estado e Props
+- Gerenciamento de estado local com `useState`
+- Passagem de dados entre componentes
+- Context API (se utilizado)
+
+### LocalStorage
+- Armazenamento de dados no navegador
+- Serialização e desserialização de objetos JSON
+- Chave: `@quiz_questions`
+
+### Estilização
+- Tailwind CSS para estilos utilitários
+- Tema personalizado com cores customizadas
+- Layout responsivo
+
+---
+
+## Autor
+
+Desenvolvido como atividade educacional para a disciplina de **Programação para Internet I**  
+**Instituto Federal do Piauí (IFPI) - Campus Piripiri**  
+**Professor:** Jefferson Soares
+**Aluno:** Douglas Leone
